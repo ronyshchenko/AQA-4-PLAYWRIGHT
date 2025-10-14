@@ -1,0 +1,76 @@
+import test, { expect } from "@playwright/test";
+
+interface ICredentials {
+    username: string;
+    password: string;
+}
+
+enum NOTIFICATION {
+    LOGIN_SUCCESS = 'You logged into a secure area!',
+    LOGOUT_SUCCESS = 'You logged out of the secure area!',
+
+}
+
+test.describe("[Heroku App] [Form Autentifcation]", () => {
+    test("Should login with valid credentials", async ({page}) => {
+        const validCredentials: ICredentials = {
+            username: 'tomsmith',
+            password: 'SuperSecretPassword!'
+        };
+        
+         const invalidCredentials: ICredentials = {
+            username: 'tomsmith',
+            password: 'SuperSecretPassword!'
+        }; 
+
+        const url = 'https://the-internet.herokuapp.com/';
+        const loginLink = page.locator('a[href="/login"]');
+        const usernameInput = page.locator("#username");
+        const passwordInput = page.locator("#password");
+        const loginButton = page.locator("//button[@type='submit']");
+        const notification = page.locator("#flash");
+        const logoutButton = page.locator('a[href="/logout"]');
+
+        //precondition 
+        await page.goto(url);
+        await loginLink.click();
+        await usernameInput.fill(validCredentials.username); 
+        await passwordInput.fill(validCredentials.password);
+        await loginButton.click();
+        await expect(notification).toContainText(NOTIFICATION.LOGIN_SUCCESS);
+
+        //act
+        await logoutButton.click();
+        await expect(notification).toContainText(NOTIFICATION.LOGOUT_SUCCESS);
+    })
+    
+      test("Should NOT login with invalid credentials", async ({page}) => {
+        const validCredentials: ICredentials = {
+            username: 'tomsmith',
+            password: 'SuperSecretPassword!'
+        };    
+
+        const url = 'https://the-internet.herokuapp.com/';
+        const loginLink = page.locator('a[href="/login"]');
+        const usernameInput = page.locator("#username");
+        const passwordInput = page.locator("#password");
+        const loginButton = page.locator("//button[@type='submit']");
+        const notification = page.locator("#flash");
+        const logoutButton = page.locator('a[href="/logout"]');
+
+        //precondition 
+        await page.goto(url);
+        await loginLink.click();
+        await usernameInput.fill(validCredentials.username); 
+        await passwordInput.fill(validCredentials.password);
+        await loginButton.click();
+        await expect(notification).toContainText(NOTIFICATION.LOGIN_SUCCESS);
+
+        //act
+        await logoutButton.click();
+        await expect(notification).toContainText(NOTIFICATION.LOGOUT_SUCCESS);
+    }) 
+
+});
+
+  
