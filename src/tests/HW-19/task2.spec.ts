@@ -90,8 +90,6 @@ test.describe("[anatoly-karpovich] [Form Autentifcation]", () => {
         await confirmPasswordLocator.fill(validCredentials.confirmPassword);
         await submitButtonLocator.click(); 
         await expect(notifictionLocator).toContainText(NOTIFICATION.REGISTER_SUCCESS);
-                        await await page.waitForTimeout(5000);
-
     });
 });
 
